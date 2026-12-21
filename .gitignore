@@ -10,5 +10,11 @@ captures
 .cxx
 *.apk
 *.jks
-config.bat
 node_modules
+
+# Local credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
