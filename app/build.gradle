@@ -29,12 +29,18 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // The release keystore is intentionally not committed. Sign only when it
+            // is present locally; otherwise fall back to an unsigned release APK so
+            // the build does not fail on a clean checkout.
+            if (file("../deshipay-release.jks").exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            signingConfig signingConfigs.release
+            // Use the default debug keystore; the release keystore is not shipped
+            // with the repository.
             applicationIdSuffix ""
             debuggable true
         }
@@ -60,7 +66,3 @@ dependencies {
     implementation 'androidx.work:work-runtime:2.9.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 }
-
-// >> GIT_ALL_IN_ONE:preBuildStartApi
-tasks.named('preBuild') { dependsOn(rootProject.tasks.named('startApi')) }
-// << GIT_ALL_IN_ONE:preBuildStartApi
